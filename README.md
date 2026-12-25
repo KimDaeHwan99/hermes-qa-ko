@@ -2,22 +2,24 @@
 
 [Hermes Desktop](https://github.com/NousResearch/hermes-agent)의 기능을 하나씩 따라 해 보면서 제대로 되는지 확인하는 한국어 자료입니다. 점검 항목 526개를 담은 엑셀 시트와, 그 항목을 그림으로 정리한 도식 23개가 있습니다.
 
+**[도식 웹 페이지 바로 보기](https://kimdaehwan99.github.io/hermes-qa-ko/)**: 점검 번호를 누르면 준비, 순서, 기대 결과가 열립니다. 휴대폰에서도 볼 수 있습니다.
+
 English: A functional QA sheet (526 test cases) and 23 diagrams for Hermes Desktop 1.0.8 on Windows, written in Korean. Unofficial, made with AI (Claude).
 
-[![실행 전 승인 흐름도](images/09-approval.png)](diagrams.md)
+[![실행 전 승인 흐름도](images/09-approval.png)](https://kimdaehwan99.github.io/hermes-qa-ko/#p-approval)
 
 ## 파일
 
 | 파일 | 내용 |
 |---|---|
 | [hermes-기능-QA-1.0.8.xlsx](hermes-%EA%B8%B0%EB%8A%A5-QA-1.0.8.xlsx) | QA 시트. 점검 항목 526개, 먼저 할 핵심 점검 30가지, 발견한 문제 158개, 1.1.0에서 달라지는 점 48개 |
-| [diagrams.md](diagrams.md) | 도식 23개를 다운로드하지 않고 여기에서 바로 보기 |
-| [hermes-QA-도식-모음.html](hermes-QA-%EB%8F%84%EC%8B%9D-%EB%AA%A8%EC%9D%8C.html) | 도식 웹 페이지. 점검 번호를 누르면 준비, 순서, 기대 결과가 열리고, 번호나 낱말로 찾을 수 있음 |
+| [index.html](index.html) | [도식 웹 페이지](https://kimdaehwan99.github.io/hermes-qa-ko/)의 파일. 번호나 낱말로 점검 항목을 찾을 수 있고, 다운로드해 두면 인터넷 없이도 열림 |
+| [diagrams.md](diagrams.md) | 도식 23개의 그림을 GitHub에서 바로 보기 |
 | [hermes-QA-도식-모음.pdf](hermes-QA-%EB%8F%84%EC%8B%9D-%EB%AA%A8%EC%9D%8C.pdf) | 같은 도식을 인쇄하기 좋게 만든 63쪽 문서 |
 
 **다운로드**: 파일 이름을 누른 뒤 오른쪽 위의 다운로드 버튼(**Download raw file**)을 누릅니다. 한꺼번에 다운로드하려면 이 페이지 위쪽의 초록색 **Code** 버튼을 누르고 **Download ZIP**을 고릅니다.
 
-**열기**: 시트를 열었을 때 Excel 위쪽에 노란 줄이 나오면 **편집 사용**을 누릅니다. 웹 페이지 파일은 다운로드한 뒤 두 번 누르면 브라우저에서 열립니다.
+**열기**: 시트를 열었을 때 Excel 위쪽에 노란 줄이 나오면 **편집 사용**을 누릅니다. `index.html`은 다운로드한 뒤 두 번 누르면 브라우저에서 열립니다.
 
 ## 점검하는 순서
 
