@@ -1,10 +1,10 @@
 # Hermes Desktop 기능 QA 시트와 도식
 
-[Hermes Desktop](https://github.com/NousResearch/hermes-agent)의 기능을 하나씩 따라 해 보면서 제대로 되는지 확인하는 한국어 자료입니다. 점검 항목 526개를 담은 엑셀 시트와, 그 항목을 그림으로 정리한 도식 23개가 있습니다.
+한국어 | [English](README.en.md)
+
+[Hermes Desktop](https://github.com/NousResearch/hermes-agent)의 기능을 하나씩 따라 해 보면서 제대로 되는지 확인하는 자료입니다. 점검 항목 526개를 담은 엑셀 시트와, 그 항목을 그림으로 정리한 도식 23개가 있습니다.
 
 **[도식 웹 페이지 바로 보기](https://kimdaehwan99.github.io/hermes-qa-ko/)**: 점검 번호를 누르면 준비, 순서, 기대 결과가 열립니다. 휴대폰에서도 볼 수 있습니다.
-
-English: A functional QA sheet (526 test cases) and 23 diagrams for Hermes Desktop 1.0.8 on Windows, written in Korean. Unofficial, made with AI (Claude).
 
 [![실행 전 승인 흐름도](images/09-approval.png)](https://kimdaehwan99.github.io/hermes-qa-ko/#p-approval)
 
@@ -16,10 +16,20 @@ English: A functional QA sheet (526 test cases) and 23 diagrams for Hermes Deskt
 | [index.html](index.html) | [도식 웹 페이지](https://kimdaehwan99.github.io/hermes-qa-ko/)의 파일. 번호나 낱말로 점검 항목을 찾을 수 있고, 다운로드해 두면 인터넷 없이도 열림 |
 | [diagrams.md](diagrams.md) | 도식 23개의 그림을 GitHub에서 바로 보기 |
 | [hermes-QA-도식-모음.pdf](hermes-QA-%EB%8F%84%EC%8B%9D-%EB%AA%A8%EC%9D%8C.pdf) | 같은 도식을 인쇄하기 좋게 만든 63쪽 문서 |
+| [en/](README.en.md) | 영어판. 시트, [웹 페이지](https://kimdaehwan99.github.io/hermes-qa-ko/en/), PDF, 그림 |
+| [data/](data/README.md) | 같은 내용을 프로그램이 바로 읽을 수 있게 만든 JSON, CSV 파일. 한국어와 영어 |
 
 **다운로드**: 파일 이름을 누른 뒤 오른쪽 위의 다운로드 버튼(**Download raw file**)을 누릅니다. 한꺼번에 다운로드하려면 이 페이지 위쪽의 초록색 **Code** 버튼을 누르고 **Download ZIP**을 고릅니다.
 
 **열기**: 시트를 열었을 때 Excel 위쪽에 노란 줄이 나오면 **편집 사용**을 누릅니다. `index.html`은 다운로드한 뒤 두 번 누르면 브라우저에서 열립니다.
+
+## 프로그램이나 AI에서 쓰기
+
+시트와 도식의 내용을 모두 담은 데이터 파일이 있습니다. 구조와 사용 예는 [data 폴더의 설명](data/README.md)에 적었습니다.
+
+- 전체: [hermes-qa.ko.json](https://kimdaehwan99.github.io/hermes-qa-ko/data/hermes-qa.ko.json)(한국어), [hermes-qa.en.json](https://kimdaehwan99.github.io/hermes-qa-ko/data/hermes-qa.en.json)(영어)
+- 표: 점검 항목, 발견한 문제, 달라지는 점의 CSV 파일
+- AI에게 알려 줄 주소: `https://kimdaehwan99.github.io/hermes-qa-ko/llms.txt` (어떤 파일에 무엇이 있는지 적은 안내문)
 
 ## 점검하는 순서
 
@@ -74,8 +84,8 @@ English: A functional QA sheet (526 test cases) and 23 diagrams for Hermes Deskt
 
 ## 만든 방법과 한계
 
-- 항목과 도식은 AI(Claude)가 만들었습니다. 2026년 12월 23일부터 24일까지 따로 만든 시험용 Hermes에서 항목을 먼저 해 본 것도 Claude입니다. 사람이 하나씩 검수한 자료는 아닙니다.
-- 먼저 해 볼 때는 실제 AI 모델 대신 정해진 답만 하는 가짜 모델을 썼습니다. 메신저와 다른 컴퓨터도 같은 컴퓨터 안에 만든 시험용으로 대신했습니다.
+- 항목과 도식, 영어 번역은 AI(Claude)가 만들었습니다. 2026년 12월 23일부터 24일까지 따로 만든 시험용 Hermes에서 항목을 먼저 해 본 것도 Claude입니다. 사람이 하나씩 검수한 자료는 아닙니다.
+- 먼저 해 볼 때는 실제 AI 모델 대신 정해진 답만 하는 가짜 모델을 썼습니다. 메신저와 다른 컴퓨터는 대부분 같은 컴퓨터 안에 만든 시험용으로 대신했고, 해 보지 못한 것도 있습니다.
 - 먼저 해 본 결과는 **사전 확인** 칸에 있습니다: 정상 305개, 일부만 확인 134개, 문제 있음 54개, 못 해 봄 33개. 참고용이므로 **결과** 칸은 비워 두었습니다.
 - 발견한 문제 158개 가운데 133개는 Hermes 저장소에 신고된 것입니다. 이 가운데 58개는 2026년 12월 25일에 이슈 51건으로 새로 신고했고, 나머지는 이미 신고되었거나 고치는 중이거나 새 버전에서 고쳐진 것입니다. 시트의 **참고** 칸을 누르면 관련 글이 열립니다(번호가 여러 개면 그중 하나).
 - 참고한 자료는 시트의 **사용법** 탭 맨 아래에 적었습니다.

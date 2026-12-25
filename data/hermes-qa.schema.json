@@ -1,0 +1,1435 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://kimdaehwan99.github.io/hermes-qa-ko/data/hermes-qa.schema.json",
+ "title": "Hermes Desktop functional QA",
+ "description": "",
+ "type": "object",
+ "properties": {
+  "$schema": {
+   "type": "string",
+   "description": "Address of this schema."
+  },
+  "format_version": {
+   "type": "string",
+   "description": "Version of this format. The first number changes when existing programs would break.",
+   "pattern": "^\\d+\\.\\d+$"
+  },
+  "language": {
+   "enum": [
+    "en",
+    "ko"
+   ],
+   "description": "Language of the words in this file."
+  },
+  "title": {
+   "type": "string",
+   "description": "Name of the data set."
+  },
+  "product": {
+   "type": "object",
+   "description": "The program under test.",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Name."
+    },
+    "maker": {
+     "type": "string",
+     "description": "Who makes it."
+    },
+    "version": {
+     "type": "string",
+     "description": "The version the test cases are written for."
+    },
+    "compared_with": {
+     "type": "string",
+     "description": "The version that ‘changes’ describes."
+    },
+    "platform": {
+     "type": "string",
+     "description": "Operating system."
+    },
+    "interface_language": {
+     "type": "string",
+     "description": "Interface language that the button and menu names are taken from."
+    },
+    "repository": {
+     "type": "string",
+     "description": "Source code of the program.",
+     "format": "uri"
+    }
+   },
+   "required": [
+    "name",
+    "maker",
+    "version",
+    "compared_with",
+    "platform",
+    "interface_language",
+    "repository"
+   ],
+   "additionalProperties": false
+  },
+  "sheet_date": {
+   "type": "string",
+   "description": "Date of the sheet.",
+   "format": "date"
+  },
+  "license": {
+   "type": "string",
+   "description": "SPDX license of this data."
+  },
+  "repository": {
+   "type": "string",
+   "description": "Where this data comes from.",
+   "format": "uri"
+  },
+  "web_page": {
+   "type": "string",
+   "description": "The same content as a web page.",
+   "format": "uri"
+  },
+  "spreadsheet": {
+   "type": "string",
+   "description": "The same content as an Excel file to fill in.",
+   "format": "uri"
+  },
+  "about": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "description": "One remark."
+   },
+   "description": "How the data was made and what its limits are. Read this before relying on it."
+  },
+  "counts": {
+   "type": "object",
+   "description": "Number of records, to check that a download is complete.",
+   "properties": {
+    "areas": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "groups": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "cases": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "problems": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "changes": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "diagrams": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "areas",
+    "groups",
+    "cases",
+    "problems",
+    "changes",
+    "diagrams"
+   ],
+   "additionalProperties": false
+  },
+  "codes": {
+   "type": "object",
+   "description": "The word for every code used in this file, in the language of the file.",
+   "properties": {
+    "priority": {
+     "type": "object",
+     "description": "",
+     "properties": {
+      "core": {
+       "type": "string"
+      },
+      "important": {
+       "type": "string"
+      },
+      "normal": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "core",
+      "important",
+      "normal"
+     ],
+     "additionalProperties": false
+    },
+    "precheck": {
+     "type": "object",
+     "description": "",
+     "properties": {
+      "works": {
+       "type": "string"
+      },
+      "partly_checked": {
+       "type": "string"
+      },
+      "problem": {
+       "type": "string"
+      },
+      "not_tried": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "works",
+      "partly_checked",
+      "problem",
+      "not_tried"
+     ],
+     "additionalProperties": false
+    },
+    "interface": {
+     "type": "object",
+     "description": "",
+     "properties": {
+      "desktop": {
+       "type": "string"
+      },
+      "desktop_classic": {
+       "type": "string"
+      },
+      "web": {
+       "type": "string"
+      },
+      "terminal": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "desktop",
+      "desktop_classic",
+      "web",
+      "terminal"
+     ],
+     "additionalProperties": false
+    },
+    "needs": {
+     "type": "object",
+     "description": "",
+     "properties": {
+      "account": {
+       "type": "string"
+      },
+      "other_app": {
+       "type": "string"
+      },
+      "other_computer": {
+       "type": "string"
+      },
+      "speaker": {
+       "type": "string"
+      },
+      "microphone": {
+       "type": "string"
+      },
+      "phone": {
+       "type": "string"
+      },
+      "paid": {
+       "type": "string"
+      },
+      "api_key": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "account",
+      "other_app",
+      "other_computer",
+      "speaker",
+      "microphone",
+      "phone",
+      "paid",
+      "api_key"
+     ],
+     "additionalProperties": false
+    },
+    "severity": {
+     "type": "object",
+     "description": "",
+     "properties": {
+      "high": {
+       "type": "string"
+      },
+      "normal": {
+       "type": "string"
+      },
+      "low": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "high",
+      "normal",
+      "low"
+     ],
+     "additionalProperties": false
+    },
+    "problem_status": {
+     "type": "object",
+     "description": "",
+     "properties": {
+      "reported": {
+       "type": "string"
+      },
+      "found": {
+       "type": "string"
+      },
+      "not_a_bug": {
+       "type": "string"
+      },
+      "fixed": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "reported",
+      "found",
+      "not_a_bug",
+      "fixed"
+     ],
+     "additionalProperties": false
+    },
+    "in_1_1_0": {
+     "type": "object",
+     "description": "",
+     "properties": {
+      "still_there": {
+       "type": "string"
+      },
+      "fixed": {
+       "type": "string"
+      },
+      "did_not_appear": {
+       "type": "string"
+      },
+      "not_checked": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "still_there",
+      "fixed",
+      "did_not_appear",
+      "not_checked"
+     ],
+     "additionalProperties": false
+    },
+    "change_kind": {
+     "type": "object",
+     "description": "",
+     "properties": {
+      "new_feature": {
+       "type": "string"
+      },
+      "changed": {
+       "type": "string"
+      },
+      "fixed_problem": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "new_feature",
+      "changed",
+      "fixed_problem"
+     ],
+     "additionalProperties": false
+    },
+    "diagram_kind": {
+     "type": "object",
+     "description": "",
+     "properties": {
+      "tree": {
+       "type": "string"
+      },
+      "screen_map": {
+       "type": "string"
+      },
+      "overview": {
+       "type": "string"
+      },
+      "flowchart": {
+       "type": "string"
+      },
+      "state_diagram": {
+       "type": "string"
+      },
+      "comparison_table": {
+       "type": "string"
+      },
+      "distribution": {
+       "type": "string"
+      },
+      "decision_tree": {
+       "type": "string"
+      },
+      "change_list": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "tree",
+      "screen_map",
+      "overview",
+      "flowchart",
+      "state_diagram",
+      "comparison_table",
+      "distribution",
+      "decision_tree",
+      "change_list"
+     ],
+     "additionalProperties": false
+    },
+    "node_shape": {
+     "type": "object",
+     "description": "",
+     "properties": {
+      "start": {
+       "type": "string"
+      },
+      "state": {
+       "type": "string"
+      },
+      "do": {
+       "type": "string"
+      },
+      "ask": {
+       "type": "string"
+      },
+      "end": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "start",
+      "state",
+      "do",
+      "ask",
+      "end"
+     ],
+     "additionalProperties": false
+    },
+    "edge_status": {
+     "type": "object",
+     "description": "",
+     "properties": {
+      "normal": {
+       "type": "string"
+      },
+      "known_problem": {
+       "type": "string"
+      },
+      "not_tried": {
+       "type": "string"
+      },
+      "no_test_case": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "normal",
+      "known_problem",
+      "not_tried",
+      "no_test_case"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "priority",
+    "precheck",
+    "interface",
+    "needs",
+    "severity",
+    "problem_status",
+    "in_1_1_0",
+    "change_kind",
+    "diagram_kind",
+    "node_shape",
+    "edge_status"
+   ],
+   "additionalProperties": false
+  },
+  "areas": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "description": "An area of the program.",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The letters the case numbers of this area start with.",
+      "pattern": "^[A-Z]{3}$"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name."
+     },
+     "case_count": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "groups": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "description": "A group of cases inside the area.",
+       "properties": {
+        "id": {
+         "type": "string",
+         "description": "Number of the group.",
+         "pattern": "^[A-Z]{3}-G\\d{2}$"
+        },
+        "name": {
+         "type": "string",
+         "description": "Name."
+        },
+        "case_ids": {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/case_id"
+         },
+         "description": "Test cases this belongs to.",
+         "uniqueItems": true
+        }
+       },
+       "required": [
+        "id",
+        "name",
+        "case_ids"
+       ],
+       "additionalProperties": false
+      },
+      "description": "Groups in the order of the sheet."
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "case_count",
+     "groups"
+    ],
+    "additionalProperties": false
+   },
+   "description": "The 11 areas in the order of the sheet."
+  },
+  "cases": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/case"
+   },
+   "description": "The test cases in the order of the sheet."
+  },
+  "problems": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/problem"
+   },
+   "description": "Problems found in the pre-check, or known from the Hermes repository."
+  },
+  "changes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/change"
+   },
+   "description": "What is new or different in 1.1.0."
+  },
+  "diagrams": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/diagram"
+   },
+   "description": "The 23 diagrams as data. The feature tree (tree), the chart of problems per area (bugs) and the lists of changes (next) are not repeated here: use areas, problems and changes."
+  }
+ },
+ "required": [
+  "$schema",
+  "format_version",
+  "language",
+  "title",
+  "product",
+  "sheet_date",
+  "license",
+  "repository",
+  "web_page",
+  "spreadsheet",
+  "about",
+  "counts",
+  "codes",
+  "areas",
+  "cases",
+  "problems",
+  "changes",
+  "diagrams"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "case_id": {
+   "type": "string",
+   "description": "Number of a test case. The same in both languages.",
+   "pattern": "^(INP|RPL|CHT|AGT|EXT|RTN|MSG|REM|WIN|SYS|TRM)-\\d{2}$"
+  },
+  "problem_id": {
+   "type": "string",
+   "description": "Number of a known problem.",
+   "pattern": "^BUG-\\d{3}$"
+  },
+  "change_id": {
+   "type": "string",
+   "description": "Number of a change in 1.1.0.",
+   "pattern": "^NEW-\\d{2}$"
+  },
+  "diagram_id": {
+   "type": "string",
+   "description": "Short name of a diagram.",
+   "pattern": "^[a-z]+$"
+  },
+  "case": {
+   "type": "object",
+   "description": "One test case.",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/case_id"
+    },
+    "id_ko": {
+     "type": "string",
+     "description": "The same number in the Korean sheet."
+    },
+    "area_id": {
+     "type": "string",
+     "description": "Area."
+    },
+    "group_id": {
+     "type": "string",
+     "description": "Group."
+    },
+    "title": {
+     "type": "string",
+     "description": "What should work, as a statement."
+    },
+    "priority": {
+     "enum": [
+      "core",
+      "important",
+      "normal"
+     ],
+     "description": "How important the case is. Words for people: codes.priority."
+    },
+    "interface": {
+     "enum": [
+      "desktop",
+      "desktop_classic",
+      "web",
+      "terminal"
+     ],
+     "description": "Where the case is done. Words for people: codes.interface."
+    },
+    "needs": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "account",
+       "other_app",
+       "other_computer",
+       "speaker",
+       "microphone",
+       "phone",
+       "paid",
+       "api_key"
+      ],
+      "description": "A thing that not everybody has. Words for people: codes.needs."
+     },
+     "description": "What the case needs besides Hermes and a connected model.",
+     "uniqueItems": true
+    },
+    "preconditions": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "description": "One condition."
+     },
+     "description": "What must be ready before the first step. Empty if nothing special is needed."
+    },
+    "caution": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "What can go wrong or cannot be undone. Read it before the first step."
+    },
+    "steps": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "description": "One step."
+     },
+     "description": "What to do, in this order.",
+     "minItems": 1
+    },
+    "expected_results": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "description": "One thing that must be true."
+     },
+     "description": "The case passes only if all of these come out.",
+     "minItems": 1
+    },
+    "precheck": {
+     "type": "object",
+     "description": "What came out when an AI tried the case in a test installation. For orientation only: it does not replace your own result.",
+     "properties": {
+      "result": {
+       "enum": [
+        "works",
+        "partly_checked",
+        "problem",
+        "not_tried"
+       ],
+       "description": "Result of the pre-check. Words for people: codes.precheck."
+      },
+      "note": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "What was seen, or why it could not be tried."
+      }
+     },
+     "required": [
+      "result",
+      "note"
+     ],
+     "additionalProperties": false
+    },
+    "problem_ids": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/problem_id"
+     },
+     "description": "Known problems this belongs to.",
+     "uniqueItems": true
+    },
+    "change_ids": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/change_id"
+     },
+     "description": "Changes in 1.1.0 that concern this record.",
+     "uniqueItems": true
+    },
+    "diagram_ids": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/diagram_id"
+     },
+     "description": "Diagrams that show this record. The overviews (feature tree, screen map, menu tree, problems, changes) are left out because they hold nearly every number.",
+     "uniqueItems": true
+    }
+   },
+   "required": [
+    "id",
+    "id_ko",
+    "area_id",
+    "group_id",
+    "title",
+    "priority",
+    "interface",
+    "needs",
+    "preconditions",
+    "caution",
+    "steps",
+    "expected_results",
+    "precheck",
+    "problem_ids",
+    "change_ids",
+    "diagram_ids"
+   ],
+   "additionalProperties": false
+  },
+  "problem": {
+   "type": "object",
+   "description": "One known problem.",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/problem_id"
+    },
+    "id_ko": {
+     "type": "string",
+     "description": "The same number in the Korean sheet."
+    },
+    "title": {
+     "type": "string",
+     "description": "The problem in one sentence."
+    },
+    "severity": {
+     "enum": [
+      "high",
+      "normal",
+      "low"
+     ],
+     "description": "How bad it is. Words for people: codes.severity."
+    },
+    "status": {
+     "enum": [
+      "reported",
+      "found",
+      "not_a_bug",
+      "fixed"
+     ],
+     "description": "What became of it, as of December 25, 2026. Words for people: codes.problem_status."
+    },
+    "found_in": {
+     "type": "string",
+     "description": "Version it was found in."
+    },
+    "in_1_1_0": {
+     "enum": [
+      "still_there",
+      "fixed",
+      "did_not_appear",
+      "not_checked"
+     ],
+     "description": "What is known about it in 1.1.0. Words for people: codes.in_1_1_0."
+    },
+    "steps": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "description": "One step."
+     },
+     "description": "What to do, in this order.",
+     "minItems": 1
+    },
+    "actual_result": {
+     "type": "string",
+     "description": "What happens."
+    },
+    "expected_result": {
+     "type": "string",
+     "description": "What should happen."
+    },
+    "note": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Reports, fixes and ways around it."
+    },
+    "references": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "An issue or pull request in the Hermes repository that the note mentions.",
+      "properties": {
+       "type": {
+        "enum": [
+         "issue",
+         "pull_request"
+        ]
+       },
+       "number": {
+        "type": "integer"
+       },
+       "url": {
+        "type": "string",
+        "description": "Address.",
+        "format": "uri"
+       }
+      },
+      "required": [
+       "type",
+       "number",
+       "url"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Not every reference is a report of exactly this problem: the note says how they are related."
+    },
+    "case_ids": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/case_id"
+     },
+     "description": "Test cases this belongs to.",
+     "uniqueItems": true
+    },
+    "change_ids": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/change_id"
+     },
+     "description": "Changes in 1.1.0 that concern this record.",
+     "uniqueItems": true
+    },
+    "diagram_ids": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/diagram_id"
+     },
+     "description": "Diagrams that show this record. The overviews (feature tree, screen map, menu tree, problems, changes) are left out because they hold nearly every number.",
+     "uniqueItems": true
+    }
+   },
+   "required": [
+    "id",
+    "id_ko",
+    "title",
+    "severity",
+    "status",
+    "found_in",
+    "in_1_1_0",
+    "steps",
+    "actual_result",
+    "expected_result",
+    "note",
+    "references",
+    "case_ids",
+    "change_ids",
+    "diagram_ids"
+   ],
+   "additionalProperties": false
+  },
+  "change": {
+   "type": "object",
+   "description": "One change in 1.1.0, with steps to check it.",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/change_id"
+    },
+    "id_ko": {
+     "type": "string",
+     "description": "The same number in the Korean sheet."
+    },
+    "kind": {
+     "enum": [
+      "new_feature",
+      "changed",
+      "fixed_problem"
+     ],
+     "description": "Kind of change. Words for people: codes.change_kind."
+    },
+    "title": {
+     "type": "string",
+     "description": "What to check."
+    },
+    "description": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "What is different from 1.0.8."
+    },
+    "priority": {
+     "enum": [
+      "core",
+      "important",
+      "normal"
+     ],
+     "description": "How important the check is. Words for people: codes.priority."
+    },
+    "needs": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "account",
+       "other_app",
+       "other_computer",
+       "speaker",
+       "microphone",
+       "phone",
+       "paid",
+       "api_key"
+      ],
+      "description": "A thing that not everybody has. Words for people: codes.needs."
+     },
+     "description": "What the case needs besides Hermes and a connected model.",
+     "uniqueItems": true
+    },
+    "preconditions": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "description": "One condition."
+     },
+     "description": "What must be ready before the first step. Empty if nothing special is needed."
+    },
+    "caution": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Read it before the first step."
+    },
+    "steps": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "description": "One step."
+     },
+     "description": "What to do, in this order.",
+     "minItems": 1
+    },
+    "expected_results": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "description": "One thing that must be true."
+     },
+     "description": "The case passes only if all of these come out.",
+     "minItems": 1
+    },
+    "case_ids": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/case_id"
+     },
+     "description": "Test cases this belongs to.",
+     "uniqueItems": true
+    },
+    "problem_ids": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/problem_id"
+     },
+     "description": "Known problems this belongs to.",
+     "uniqueItems": true
+    }
+   },
+   "required": [
+    "id",
+    "id_ko",
+    "kind",
+    "title",
+    "description",
+    "priority",
+    "needs",
+    "preconditions",
+    "caution",
+    "steps",
+    "expected_results",
+    "case_ids",
+    "problem_ids"
+   ],
+   "additionalProperties": false
+  },
+  "diagram": {
+   "type": "object",
+   "description": "One diagram. Drawings are graphs of nodes and edges; everything else is lists and tables.",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/diagram_id"
+    },
+    "number": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "section": {
+     "type": "string",
+     "description": "Section of the web page."
+    },
+    "title": {
+     "type": "string",
+     "description": "Title."
+    },
+    "kind": {
+     "enum": [
+      "tree",
+      "screen_map",
+      "overview",
+      "flowchart",
+      "state_diagram",
+      "comparison_table",
+      "distribution",
+      "decision_tree",
+      "change_list"
+     ],
+     "description": "Kind of diagram. Words for people: codes.diagram_kind."
+    },
+    "description": {
+     "type": "string",
+     "description": "What it shows and how to use it."
+    },
+    "page_url": {
+     "type": "string",
+     "description": "The diagram on the web page.",
+     "format": "uri"
+    },
+    "image_url": {
+     "type": "string",
+     "description": "The diagram as a PNG picture.",
+     "format": "uri"
+    },
+    "graphs": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "One drawing.",
+      "properties": {
+       "nodes": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "description": "A box.",
+         "properties": {
+          "id": {
+           "type": "string",
+           "description": "Name used by the edges of this graph."
+          },
+          "label": {
+           "type": "string",
+           "description": "Text of the box."
+          },
+          "detail": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "Small text of the box."
+          },
+          "shape": {
+           "enum": [
+            "start",
+            "state",
+            "do",
+            "ask",
+            "end"
+           ],
+           "description": "What the box stands for. Words for people: codes.node_shape."
+          },
+          "case_ids": {
+           "type": "array",
+           "items": {
+            "$ref": "#/$defs/case_id"
+           },
+           "description": "Test cases this belongs to.",
+           "uniqueItems": true
+          },
+          "problem_ids": {
+           "type": "array",
+           "items": {
+            "$ref": "#/$defs/problem_id"
+           },
+           "description": "Known problems this belongs to.",
+           "uniqueItems": true
+          }
+         },
+         "required": [
+          "id",
+          "label",
+          "detail",
+          "shape",
+          "case_ids",
+          "problem_ids"
+         ],
+         "additionalProperties": false
+        },
+        "description": "Boxes."
+       },
+       "edges": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "description": "An arrow: one way to test.",
+         "properties": {
+          "from": {
+           "type": "string",
+           "description": "Box it starts at."
+          },
+          "to": {
+           "type": "string",
+           "description": "Box it leads to."
+          },
+          "label": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "What happens or what you do."
+          },
+          "both_ways": {
+           "type": "boolean",
+           "description": "The arrow also leads back."
+          },
+          "status": {
+           "enum": [
+            "normal",
+            "known_problem",
+            "not_tried",
+            "no_test_case"
+           ],
+           "description": "How the arrow is drawn. Words for people: codes.edge_status."
+          },
+          "case_ids": {
+           "type": "array",
+           "items": {
+            "$ref": "#/$defs/case_id"
+           },
+           "description": "Test cases this belongs to.",
+           "uniqueItems": true
+          },
+          "problem_ids": {
+           "type": "array",
+           "items": {
+            "$ref": "#/$defs/problem_id"
+           },
+           "description": "Known problems this belongs to.",
+           "uniqueItems": true
+          }
+         },
+         "required": [
+          "from",
+          "to",
+          "label",
+          "both_ways",
+          "status",
+          "case_ids",
+          "problem_ids"
+         ],
+         "additionalProperties": false
+        },
+        "description": "Arrows."
+       }
+      },
+      "required": [
+       "nodes",
+       "edges"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Empty for overviews and tables."
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "An entry of the screen map or the menu tree.",
+      "properties": {
+       "group": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Menu it belongs to."
+       },
+       "label": {
+        "type": "string",
+        "description": "Name on the screen."
+       },
+       "detail": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Remark."
+       },
+       "case_ids": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/case_id"
+        },
+        "description": "Test cases this belongs to.",
+        "uniqueItems": true
+       },
+       "problem_ids": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/problem_id"
+        },
+        "description": "Known problems this belongs to.",
+        "uniqueItems": true
+       }
+      },
+      "required": [
+       "group",
+       "label",
+       "detail",
+       "case_ids",
+       "problem_ids"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Only for the screen map and the menu tree."
+    },
+    "tables": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "A table below the drawing.",
+      "properties": {
+       "title": {
+        "type": "string",
+        "description": "Title."
+       },
+       "note": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Remark."
+       },
+       "columns": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "description": "Heading."
+        },
+        "description": "Headings."
+       },
+       "rows": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "description": "A row.",
+         "properties": {
+          "cells": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "description": "Cell."
+           },
+           "description": "One cell per column."
+          },
+          "case_ids": {
+           "type": "array",
+           "items": {
+            "$ref": "#/$defs/case_id"
+           },
+           "description": "Test cases this belongs to.",
+           "uniqueItems": true
+          },
+          "problem_ids": {
+           "type": "array",
+           "items": {
+            "$ref": "#/$defs/problem_id"
+           },
+           "description": "Known problems this belongs to.",
+           "uniqueItems": true
+          }
+         },
+         "required": [
+          "cells",
+          "case_ids",
+          "problem_ids"
+         ],
+         "additionalProperties": false
+        },
+        "description": "Rows."
+       }
+      },
+      "required": [
+       "title",
+       "note",
+       "columns",
+       "rows"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Decision tables and lists."
+    },
+    "easy_to_mix_up": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "A short remark with the numbers it is about.",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The remark."
+       },
+       "case_ids": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/case_id"
+        },
+        "description": "Test cases this belongs to.",
+        "uniqueItems": true
+       },
+       "problem_ids": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/problem_id"
+        },
+        "description": "Known problems this belongs to.",
+        "uniqueItems": true
+       }
+      },
+      "required": [
+       "text",
+       "case_ids",
+       "problem_ids"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Things that testers mix up."
+    },
+    "in_1_1_0": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "A short remark with the numbers it is about.",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The remark."
+       },
+       "case_ids": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/case_id"
+        },
+        "description": "Test cases this belongs to.",
+        "uniqueItems": true
+       },
+       "problem_ids": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/problem_id"
+        },
+        "description": "Known problems this belongs to.",
+        "uniqueItems": true
+       }
+      },
+      "required": [
+       "text",
+       "case_ids",
+       "problem_ids"
+      ],
+      "additionalProperties": false
+     },
+     "description": "What is different in 1.1.0."
+    }
+   },
+   "required": [
+    "id",
+    "number",
+    "section",
+    "title",
+    "kind",
+    "description",
+    "page_url",
+    "image_url",
+    "graphs",
+    "items",
+    "tables",
+    "easy_to_mix_up",
+    "in_1_1_0"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

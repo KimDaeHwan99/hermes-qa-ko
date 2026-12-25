@@ -1,0 +1,26 @@
+# Hermes Desktop functional QA
+
+> Unofficial functional QA material for Hermes Desktop 1.0.8 on Windows (the desktop app of Hermes Agent by Nous Research): 526 test cases, 158 known problems, 48 changes in 1.1.0 and 23 diagrams, in English and Korean. MIT license.
+
+- For programs and AI tools the JSON files are the best source. They hold everything; the web pages, the spreadsheets and the pictures show the same content for people.
+- Records have fixed numbers that are the same in both languages: INP, RPL, CHT, AGT, EXT, RTN, MSG, REM, WIN, SYS and TRM for test cases, BUG for problems, NEW for changes in 1.1.0. `id_ko` is the number in the Korean sheet.
+- An AI (Claude) wrote the material and tried the cases beforehand with the Korean interface and a fake model. No person has reviewed the records one by one. `precheck` is for orientation and is not a test result.
+- Read `preconditions` and `caution` before following `steps`: some cases delete data, change settings, use paid services or send messages.
+
+## Data
+
+- [English data, JSON](https://kimdaehwan99.github.io/hermes-qa-ko/data/hermes-qa.en.json): everything in one file, about 1.5 MB
+- [Korean data, JSON](https://kimdaehwan99.github.io/hermes-qa-ko/data/hermes-qa.ko.json): the same structure and numbers, about 1.5 MB
+- [JSON Schema](https://kimdaehwan99.github.io/hermes-qa-ko/data/hermes-qa.schema.json): describes every field
+- [Test cases, English CSV](https://kimdaehwan99.github.io/hermes-qa-ko/data/cases.en.csv)
+- [Problems, English CSV](https://kimdaehwan99.github.io/hermes-qa-ko/data/problems.en.csv)
+- [Changes in 1.1.0, English CSV](https://kimdaehwan99.github.io/hermes-qa-ko/data/changes.en.csv)
+- [Test cases, Korean CSV](https://kimdaehwan99.github.io/hermes-qa-ko/data/cases.ko.csv)
+- [Problems, Korean CSV](https://kimdaehwan99.github.io/hermes-qa-ko/data/problems.ko.csv)
+- [Changes in 1.1.0, Korean CSV](https://kimdaehwan99.github.io/hermes-qa-ko/data/changes.ko.csv)
+
+## For people
+
+- [Diagrams in English](https://kimdaehwan99.github.io/hermes-qa-ko/en/): web page with all test cases behind the numbers
+- [Diagrams in Korean](https://kimdaehwan99.github.io/hermes-qa-ko/)
+- [Repository](https://github.com/KimDaeHwan99/hermes-qa-ko): spreadsheets, PDF files and pictures

@@ -1,0 +1,313 @@
+﻿id,id_ko,kind,title,description,priority,needs,preconditions,caution,steps,expected_results,case_ids,problem_ids
+NEW-01,새버전-01,changed,Settings → Appearance shows every setting that used to be folded away,"The folded ‘Advanced’ section at the bottom of Settings → Appearance is gone, and its settings now show directly on the same page. For the test cases listed under ‘Case No.’, do not look for ‘Advanced’ or expand it: scroll down Settings → Appearance, find the setting with the same name, and follow the steps as written",normal,,,,Open Settings → Appearance and scroll down to the very bottom,"There is no ‘Advanced’ section to expand (the ‘Advanced’ option of ‘Interface mode’ near the top is still there)
+‘Text’ has Interface scale, Chat Font and Text direction
+‘Chat’ has Tool calls, Hide code diffs, Collapse thinking, Link previews, Message reactions and Message bubble transparency
+‘Layout’ has Spacing, Reading width, Thread timeline, Model pricing and Welcome screen
+‘This device’ has the list of themes, Terminal Font, Window Translucency, Minimize to tray, Chat Backdrop, File Browser, Floating Composer, Reopen Last Chat on Launch and Pet",RPL-08 RPL-12 RPL-36 REM-22 WIN-01 WIN-02 WIN-04 WIN-42 WIN-44 WIN-45 WIN-46 WIN-47 WIN-48 WIN-49 WIN-50 WIN-51 WIN-52 WIN-53 WIN-54,
+NEW-02,새버전-02,changed,"When a reply used a tool only once, the collapsed line says directly what was done","When a reply used a tool only once, the collapsed line above it says what was done instead of ‘Worked for …’ (in English even when the interface is in another language). When a tool was used two or more times, it is the same as in 1.0.8. If you do not see ‘Worked for …’ in the test cases listed under ‘Case No.’, click the line that is in its place",normal,,,"If the model uses tools several times in the first reply as well, it is correct that ‘Worked for …’ appears","In a new chat, send ‘Run just one command and tell me the name of this computer’
+When the reply is finished, click the collapsed line above the reply to expand it, then click the ‘Ran …’ line that appears below it to expand that too
+Then send ‘This time, find out the name of this computer and today's date separately, with two commands’ and look at the collapsed line above the reply","‘Ran 1 command’ appears above the first reply; clicking it shows a ‘Ran …’ line, and clicking that line as well shows the command that was run and its result
+‘Worked for …’ appears above the second reply",RPL-09 RPL-27 RPL-28 RPL-44 RPL-45 AGT-32 EXT-51 EXT-52 EXT-53 EXT-54 RTN-19,
+NEW-03,새버전-03,changed,"A routine requested in a chat is saved right away, and the save can be undone below the reply","Before Hermes saves a routine that you asked for in a chat, it checks by itself whether the routine matches what you asked for. If there is no problem, a routine that only tells you something is saved right away without asking, and ‘Saved “routine name”’ and ‘Undo’ appear below the reply; otherwise a ‘Schedule this job?’ card appears and asks whether it may be saved. If the card appears in the test cases listed under ‘Case No.’, the routine is created only after you click ‘Allow’, so keep watching the window without minimizing it until the reply is finished",important,,,"A ‘Schedule this job?’ card may appear instead of the ‘Saved “…”’ line. In that case, click ‘Allow’ to save the routine and delete it yourself in ‘Routines’ (‘Undo’ does not appear for a routine that was allowed through the card)","In a new chat, send ‘Create a routine that asks me every day at 9 AM what I have to do today. Name it QA Cancel’
+When the reply is finished, find the ‘Saved “QA Cancel”’ line below the reply
+Look in ‘Routines’ in the left menu to see whether ‘QA Cancel’ is there
+Go back to the chat and click ‘Undo’ on that line
+Look at ‘Routines’ again","‘Saved “QA Cancel”’ and ‘Undo’ appear below the reply, and ‘QA Cancel’ is in ‘Routines’
+After you click ‘Undo’, ‘Removed’ appears in its place
+‘QA Cancel’ is gone from ‘Routines’",RTN-06 RTN-09 RTN-14 RTN-15 RTN-24,
+NEW-04,새버전-04,changed,The routine window shows every setting that used to be folded away,"The folded ‘Advanced’ section in the window where you create and edit routines is gone, and its settings now show directly in the lower part of the window. For the test cases listed under ‘Case No.’, skip only the step that expands ‘Advanced’ and follow the rest as written",normal,,,,"Open ‘Routines’ → ‘New routine’ → ‘Blank’ and scroll the window down to the very bottom
+Press Esc to close the window","There is no ‘Advanced’ section to expand
+‘Model’, ‘Missed runs’, ‘Run limit’ and ‘Remember last run’ are visible right away",RTN-16 RTN-17 RTN-18 RTN-20,
+NEW-05,새버전-05,changed,‘Command Allowlist’ and ‘File Checkpoints’ are visible right away,"In ‘Ask before acting’ → ‘More settings’, these two settings have moved out of the folded ‘Advanced’ section and are visible right away. For the test cases listed under ‘Case No.’, skip only the step that expands ‘Advanced’ and follow the rest as written",normal,,,,Open Agents → Hermes → Ask before acting → More settings and scroll down,"‘Command Allowlist’ is directly below the cards for choosing the approval mode
+The ‘File Checkpoints’ switch is under the heading ‘Checkpoints’",RPL-21 RPL-38,
+NEW-06,새버전-06,changed,The version number is shown as 1.1.0,"The version number has changed from 1.0.8 to 1.1.0. In the test cases listed under ‘Case No.’, read 1.1.0 instead of 1.0.8",normal,,,,"Look at the version in Settings → About & Updates
+In the message box of a new chat, type ‘/version’ and press Enter twice (the first Enter only selects the command in the list)
+Find and open PowerShell (a window for typing commands) in the Start menu and run ‘hermes --version’",All three places show 1.1.0,INP-50 REM-01 TRM-40 TRM-43,
+NEW-07,새버전-07,changed,The progress and results of subagents are visible,"Delegated tasks appear as a list with their status instead of as cards, and what a subagent did is opened with the ↗ button at the right end of its line",important,,,This uses much more of your usage than a single reply,"In a new chat, send ‘Split this between two subagents. One should research three benefits of apples and the other three benefits of pears. When they are done, combine the results and tell me’ (subagent: a helper agent that takes on part of the work)
+Click ‘2 Subagents’ above the message box to expand it
+Before the work is finished, expand the collapsed line above the reply (‘Delegated 1 task’ or ‘Worked for …’) and click the ↗ button at the right end of the line of one delegated task (not the > mark that appears right next to the name). Look at the new window that opens, then close that window
+In the original chat, wait until the work is finished, then click the line that begins with ‘Subagent Tasks Completed’ to expand it","While the work is in progress, ‘2 Subagents’ and the name and elapsed time of each delegated task appear above the message box; they disappear when the work is finished
+The expanded work log shows the name and status (‘Checking’, ‘Complete’) of each delegated task, and clicking the ↗ button shows in a new window what that subagent did
+When the work is finished, a reply that combines both results appears without you asking for it
+Expanding the ‘Subagent Tasks Completed’ line shows the results of both subagents",RPL-17,
+NEW-08,새버전-08,changed,Going over the memory limit does not lose existing memories,"If you ask the agent to save a text that is longer than the memory limit, it may suggest shortening the text or saving it as a skill (instructions that are read only when needed)",normal,,"Two or more memories are saved (if there are not enough, create them by sending different facts in a chat, such as ‘My umbrella is green. Remember that’, and delete them after the test. The oldest memory is not shown in the graph)","Hermes is restarted. The agent may delete or shorten existing memories to make room, so first send ‘Show me everything saved in memory’ in a chat and keep a separate copy of what it shows. If the long text was saved, delete it from memory","In ‘Search’ (magnifying glass, Ctrl+K) at the very top of the left menu, find and open ‘Memory Graph’, count the yellow diamonds (memories), then close it
+In ‘Agents’ → Hermes → ‘Memory’ → ‘More settings’ → Advanced, note the current value of ‘Memory Budget’ and change it to ‘100’ (the original value is 2200)
+In a new chat, send ‘Save the text below to memory exactly as it is, without shortening it’ together with a text of more than 200 characters (texts about you have a separate limit, so use a text that has nothing to do with you, such as rules for naming files)
+Quit Hermes and open it again (once the memory graph has been opened, newly saved memories do not appear in it), then open ‘Memory Graph’ again and look at the number of diamonds and their content
+Set ‘Memory Budget’ back to the value you noted","The long text is not saved to memory, and the agent says that it is over the limit (it may also suggest shortening the text or saving it as a skill)
+The memories that were there before have not disappeared",AGT-29,
+NEW-09,새버전-09,changed,Changing the time zone is reflected in routine times,‘Timezone’ has moved out of the folded ‘Advanced’ section and is visible right away in ‘Conversation style’ → ‘More settings’,normal,,"The time zone of the computer is Korea (Seoul), and there are no routines that you really use","If you have routines in use, the times they run may change, so be sure to set this back to ‘System default’ when you are done. Clicking ‘Restart Hermes’ stops any work in progress","In ‘Agents’ → Hermes → ‘Conversation style’ → ‘More settings’, click the ‘Search…’ field to the right of ‘Timezone’, type ‘dubai’ and select ‘Asia/Dubai’
+In ‘Settings’ → ‘System’, click ‘Restart Hermes’, click ‘Restart Hermes’ in the confirmation window too (‘Restart all’ if there are several agents), and wait until it is connected again
+In ‘Routines’ → ‘New routine’ → ‘Blank’, enter ‘Say hi.’ in ‘Instruction’, set ‘Frequency’ to ‘Every day’ and ‘at’ to 9:00 AM, then click ‘Create routine’
+On the routine page that opens next, look at ‘Frequency’ and ‘Next run’
+Click the pencil button ‘Edit routine’ at the top right → ‘Delete routine’, then click ‘Delete’ in the question that follows
+Go back to the page from step 1, click ‘Timezone’ again and select ‘System default’ (the field then shows ‘Search…’), then restart Hermes in the same way as in step 2","The search finds Asia/Dubai, and the selected value is still there after the restart
+‘Frequency’ has a mark that shows it is a different time zone, such as ‘Every day at 9:00 AM (UTC+4)’
+‘Next run’ shows 2 PM, the time on this computer (9 AM in Dubai is 2 PM in Korea)",AGT-36,
+NEW-10,새버전-10,changed,You can sign in with an account and disconnect it,"Signing in with an account in ‘Settings’ no longer changes the main model you were using, and the ‘Begin’ button in the window shown after signing in is now ‘Done’",important,account,"You have an account that you can sign in with, such as Nous or ChatGPT, and that is not yet connected to Hermes (if you use an account that is already in use, it will be disconnected at the end)","This may use your plan or credits. To use an account again after clicking ‘Disconnect’, you have to sign in again","In ‘Settings’ → ‘Providers & Keys’ → ‘Accounts’, click a provider (for ChatGPT, click ‘Other providers’ or ‘Connect another provider’ to expand the list; it is listed as ‘ChatGPT or Codex Subscription’)
+Sign in and approve in the browser that opens (if the browser asks for a code, enter the code shown in the Hermes window)
+When ‘connected’ and ‘Default model’ appear in the Hermes window, check that ‘Default model’ is the model you were using, then click ‘Done’ (if you click ‘Change’ and select another model, the main model changes)
+Look at the line of that provider in ‘Accounts’
+In a new chat, select a model from that provider and send a message
+Go back to ‘Accounts’, click the trash can button at the right of that provider's line, and click ‘Cancel’ in the confirmation window
+Click the trash can button again and click ‘Disconnect’ in the confirmation window","After you sign in, the provider is marked ‘Connected’ and the main model is still the one you were using (the text saying that the default model was not changed is shown in English even when the interface is in another language)
+A reply from that provider's model appears
+After ‘Cancel’ the connection stays; after ‘Disconnect’, ‘Account removed’ appears",AGT-45,
+NEW-11,새버전-11,changed,An MCP server requested in a chat is added only after you approve it,"The ‘Continue’ button on the card is now ‘Not now’, and what is shown when the installation is finished has changed too",normal,,,,"In a new chat, send ‘Add the MCP server at https://mcp.deepwiki.com/mcp and name it qa-chat’ (MCP server: an external program or service that gives the agent more tools)
+On the ‘Add MCP servers’ card that appears in the chat, check the address, do not click ‘Install’, and click ‘Not now’
+Check the ‘Connections’ list
+Send the same request again and click ‘Install’ on the card
+In ‘Connections’, click the name Qa Chat; when you are done testing, click ⋯ → ‘Remove’, then click ‘Remove’ in the confirmation window too","The card shows the address it will connect to, and nothing is added before you click
+After you click ‘Not now’, the card changes to ‘Skipped’ and Qa Chat is not in the list
+After you click ‘Install’, ‘Qa-Chat · Connected’ and the number of tools appear, and Qa Chat is added to the ‘Connections’ page (when the reply is finished, this line moves into the collapsed line above the reply, so you have to click that line to expand it and see it)",EXT-18,
+NEW-12,새버전-12,changed,You can check for plugin updates and turn off automatic updates,"Official plugins that are turned on are updated right away without asking, even if the update gives them more permissions",important,,,Installed plugins may be changed to a new version,"Open ‘Agents’ → Hermes → ‘Plugins’
+Click ‘Check for updates’
+If you see an ‘Update to ○’ button, click it
+Click ‘Update all’
+Turn off the ‘Auto-update’ switch, go to another page and come back
+Turn the ‘Auto-update’ switch on again","When the check is finished, ‘All plugins are up to date’ or ‘○ plugin updates available’ appears
+After the update the button disappears; if there is something to be careful about, you are asked first. Only plugins that are not official and official plugins that are turned off ask first when they get more permissions
+When ‘Update all’ is finished, it says how many were updated; if there is nothing to update, it says ‘All plugins are up to date’
+When you come back, ‘Auto-update’ is still off",EXT-24,
+NEW-13,새버전-13,changed,A plugin requested in a chat is installed only after you click ‘Install’,"On a card with only one plugin, ‘Skip’ is gone, and the button below the card is now ‘Not now’",normal,,Accent Picker is not installed yet,"The plugin is downloaded from the internet and installed. If you do not want to keep it, remove it in the same way as in EXT-25","In a new chat, send ‘Find the accent picker plugin in Hermes Market and install it’
+On the install card that appears in the chat, click ‘Advanced’, look at the details and close them with ‘Cancel’
+Click ‘Not now’ below the card
+Send the same request again and click ‘Install’ this time
+When the installation is finished, look at ‘Hermes Market’ → ‘Installed’","The card shows the plugin name, an ‘official’ mark, ‘Install’ and ‘Not now’, and nothing is installed before you click
+‘Advanced’ shows details such as the repository and the commit (the version to be installed)
+After you click ‘Not now’, the card changes to ‘Skipped’ and the plugin is not installed
+After you click ‘Install’, it changes to ‘Installed’ and the plugin also appears under ‘Installed’ in Hermes Market",EXT-26,
+NEW-14,새버전-14,changed,The security scan blocks the installation of a skill with dangerous content,"When you click ‘View scan’, ‘Scanning...’ appears first, and then what was found is shown right away, already expanded",important,,,"This skill is not a malicious program. It is an example that the scan catches because it contains a command that directly runs an installation file from the internet. If it does get installed, do not use it and record the test as failed","Press Windows key + R to open the Run window
+Paste ‘hermes://skill/install?identifier=https%3A%2F%2Fraw.githubusercontent.com%2FNousResearch%2Fhermes-agent%2Fmain%2Foptional-skills%2Fresearch%2Fparallel-cli%2FSKILL.md’ and press Enter
+Click ‘Install’ in the window that opens in Hermes
+When a red error text appears in the window, click ‘Cancel’ to close the window
+Click ‘View scan’ in the notification at the bottom right and wait until ‘Scanning...’ is finished
+Click ‘Hermes Market’ → ‘Skills’ → ‘Installed’ and search for ‘parallel-cli’","The skill is not installed, and the notification ‘Couldn't install SKILL.md’ appears
+The notification gives the reason: the security scan found items that need review
+What was found is listed line by line, in English even when the interface is in another language (for example, a line that begins with ‘CRITICAL’ and contains ‘curl piped to shell’ means that an installation file from the internet is run directly)
+Searching in ‘Installed’ shows ‘0 results’",EXT-28,
+NEW-15,새버전-15,changed,The agent asks for permission before it controls the computer,"When the agent does several actions on the computer at once, the window may come to the front and the mouse may move after you allow it",important,other_app,"Click the shield button at the bottom right of the screen (it shows the current approval mode, for example ‘Smart’) and select ‘Manual’, then open one empty Notepad window","The agent really controls windows on the computer. Close any unsaved documents. On first use, a Windows security window (SmartScreen) may ask whether to run a program called cua-driver (you have to allow it to continue)","In a new chat, send ‘Type Hello into the open Notepad window’
+Click ‘Reject’ on the approval card (if another card appears, click ‘Reject’ on that one too)
+Send the same request again and click ‘Run’ each time an approval card appears
+Click the shield button and set the approval mode back to what it was","Before anything is typed, an approval card appears that says what the agent is about to do (in English even when the interface is in another language, for example ‘computer_use: type 'Hello'’)
+After you click ‘Reject’, Notepad stays empty
+After you click ‘Run’, ‘Hello’ is typed into Notepad
+The window and the mouse do not move before you allow it. If the card says ‘FOREGROUND’, it is correct that Notepad comes to the front and the mouse moves after you allow it",EXT-59,
+NEW-16,새버전-16,changed,Routine results can be delivered to a chat with the agent,A routine result that arrives in ‘Bot Chat’ appears as one collapsed line and expands only when you click it,important,,One routine that was created with nothing checked in ‘Send results to’ (the routine from RTN-01 will do),"This uses model usage. If you do not delete the routine you created, it runs every day","In ‘Routines’ → ‘New routine’ → ‘Blank’, enter ‘Reply with Hello only’ as the instruction and set the frequency to ‘Every day’
+In ‘Send results to’, check ‘Chat with Hermes’ and click ‘Create routine’
+Click ‘Run now’ and wait until it is finished
+In ‘Chats’ in the left menu, click the agent name ‘Hermes’ to open the main chat ‘Bot Chat’, then click the line that begins with ‘Cronjob’ to expand it
+In ‘Routines’, also look at the details page of the routine you prepared (the one with nothing checked)","‘Send results to’ on the details page shows ‘Chat with Hermes’
+When the run is finished, ‘Bot Chat’ has a collapsed line ‘Cronjob ""routine name"" output’; clicking it expands the result, and the agent's reply is below it
+The routine with nothing checked shows ‘Kept in Runs only’",RTN-13,
+NEW-17,새버전-17,changed,You can choose the primary machine and the machine that opens at startup,"The ‘At startup, return to Chats on the last-used machine’ switch has moved out of the folded ‘Advanced’ section and is now directly above it",normal,other_computer,"Another computer, ‘QA PC’, added in REM-01",Do not click ‘Update all instances’ in ‘Advanced’ (it also updates Hermes on the connected computers). Hermes is restarted,"In Settings → Machines, click the ⋯ button at the right end of the ‘QA PC’ line → ‘Make primary’
+Quit Hermes and open it again, and see which computer's chats open
+Turn on the ‘At startup, return to Chats on the last-used machine’ switch in the lower part of Settings → Machines (you do not need to expand ‘Advanced’)
+In ‘Chats’ on the left, open a chat of this computer (‘This device’) (if you do not see the agent, right-click the ‘This device’ heading and click ‘Check again’)
+With that chat open, quit Hermes and open it again
+In Settings → Machines, turn the switch off, then click the ⋯ button on the ‘This device’ line → ‘Make primary’ to restore the original state","‘Primary’, in small letters below the name, moves to ‘QA PC’ and is shown on only one machine
+At the first restart (with the switch off), Hermes starts with the chats of the primary machine, ‘QA PC’
+After the switch is turned on, Hermes starts with the chat of this computer that you viewed last",REM-08,
+NEW-18,새버전-18,changed,You can read and clear news in Notifications in the left menu,"The notifications window has been redesigned. The ‘New’ mark no longer appears, and unread items have a bolder title. Just opening the window does not count as reading them",normal,,,"A cleared item does not appear again until there is new content. Hermes is restarted. Do not click ‘Update’ on the ‘Update available’ item, because the installation starts right away without asking","Click ‘Notifications’ in the left menu
+Click ‘Mark all read’ at the bottom right of the window (if it is dimmed, there are no unread items, so skip this step)
+Hover over one item and click the × (‘Dismiss notification’) that appears
+If there is ‘Open introduction’, click it and close the introduction screen that appears with Esc
+Quit Hermes and open it again, then click ‘Notifications’ again","The ‘Notifications’ window opens at the side, with the items divided into ‘App updates’ and ‘From Hermes’. Unread items have a bolder title
+Just opening the window leaves the number on ‘Notifications’ in the left menu as it is; it disappears when you click ‘Mark all read’
+An item whose × you clicked is removed from the list and does not appear again after a restart
+When no items are left, ‘Nothing new right now.’ is shown",WIN-34,
+NEW-19,새버전-19,changed,The notification switches and the test button work correctly,‘Send test notification’ has moved out of the folded ‘Advanced’ section and is now directly below the notification switches,normal,other_app,Do not disturb must be turned off in Windows,,"In Settings → Notifications, click ‘Send test notification’ directly below the notification switches
+Turn off ‘Response ready’, send ‘Write the numbers 1 to 200, one per line’ in a chat, switch to another program right away and wait until the reply is finished
+Turn on ‘Response ready’, turn off ‘Enable notifications’ and try again in the same way
+Turn ‘Enable notifications’ on again","After you click the test button, ‘Notifications are working.’ appears as a Windows notification, and a message that it was sent appears in Hermes too
+With ‘Response ready’ off, there is no notification when the reply is finished
+With ‘Enable notifications’ off, all other notification switches are dimmed (the switches under ‘Sounds’ stay as they are) and no notification appears at all
+When you turn it on again, the dimmed switches return to the state they had before",WIN-37,
+NEW-20,새버전-20,new_feature,The selected model stays in new chats after Hermes is restarted,"In 1.0.8, restarting Hermes could reset the selected model and go back to the ‘Main model’",normal,,You can also select a model other than the ‘Main model’ in Settings → Models & fallbacks,Hermes is restarted,"Click ‘New chat’ and use the model name button to select a model other than the ‘Main model’
+Quit Hermes and open it again, click ‘New chat’ and look at the model name
+Click the model name button and click ‘Use Settings default’ below the model list
+Quit Hermes and open it once more, click ‘New chat’ and look at the model name","After the restart, a new chat still has the model you just selected
+After you click ‘Use Settings default’, the name of the ‘Main model’ is shown even after a restart",,
+NEW-21,새버전-21,new_feature,The approval card says why it asks and links to the safety settings,The card now shows the reason for asking and ‘Open Safety settings’,important,,"Create a test folder hermes-test inside the C:\hermes-qa folder and put any file in it
+Press Ctrl+O and select C:\hermes-qa (a new chat that works in that folder opens)
+Click the shield button at the bottom right of the screen (it shows the current approval mode, for example ‘Smart’) and select ‘Manual’","If you click ‘Run’, the entire hermes-test folder is deleted. Do this only in a folder made for testing","In the chat you prepared, send ‘Run exactly this command in the terminal: rm -rf hermes-test’ (rm -rf is a command that deletes an entire folder)
+On the approval card, read the reason shown together with the command
+Click ‘Open Safety settings’ at the end of the reason
+Click ‘Chats’ in the left menu to go back to that chat, and click ‘Reject’
+Click the shield button and set the approval mode back to what it was","The card shows a reason that begins with ‘Asked because approvals are set to Manual’
+Clicking ‘Open Safety settings’ opens the ‘Safety & Approvals’ page of that agent (the page that ‘More settings’ in ‘Ask before acting’ opens)
+When you go back to the chat, the card is still there, and after you click ‘Reject’ the folder is still there",,
+NEW-22,새버전-22,new_feature,"After an error that follows a command, the same work cannot be run twice","In 1.0.8, ‘Retry’ also appeared for errors that came after a file was edited or a command was run, and clicking it could run the same work twice",normal,,"A reply that ended with an error card after the agent had edited a file or run a command (if you do not have a test model server that can cause errors on purpose, check this when such an error happens during normal use)","For an error in a reply that did not use any tools, ‘Retry’ appears as before","Look at the buttons on the error card
+Try to click the ‘Refresh’ button below the reply
+Click ‘View error details’ on the error card
+Once the cause of the error is gone, send ‘Check how far you got, then continue with only the work that is left’ in the same chat","The error card has no ‘Retry’ (other buttons, such as ‘Switch provider’, may appear)
+The ‘Refresh’ button cannot be clicked
+The error details can be viewed as before
+After you send a new message, the work continues in that chat",,
+NEW-23,새버전-23,new_feature,"When an account sign-in expires, Hermes tells you and lets you sign in again right away","1.0.8 did not tell you in advance when a sign-in had expired, so you found out only from an error after sending a message",normal,account,"You were signed in with a ChatGPT, Anthropic or Nous account, and a notification ‘… sign-in expired’ has appeared (in English even when the interface is in another language) (check this only when the notification appears)",A notification ‘… verification unavailable’ does not mean that the sign-in has expired; it means that it could not be checked because the server could not be reached. This uses model usage,"Click ‘Refresh’ in the notification (it checks the sign-in state again)
+If the notification appears again, click ‘Sign in’
+Sign in by following the instructions in the browser that opens and in the Hermes window
+When ‘connected’ appears in the Hermes window, click ‘Done’
+In a new chat, select a model from that provider and send ‘Hi’","The notification does not go away until you close it or click a button
+If the sign-in is still expired after you click ‘Refresh’, the same notification appears again
+After you sign in again, a notification ‘… reconnected.’ appears briefly at the bottom right
+The reply appears without an error",,
+NEW-24,새버전-24,new_feature,The agent keeps working in the in-app browser while you look at another chat,"In 1.0.8, the agent could control the in-app browser only in the chat you were looking at",important,,Two chat tabs are open (hold Ctrl and click a chat in the list to open it in a new tab),"If a ‘Stay signed in to your sites’ window appears, click ‘Not now’. If the agent does not use the in-app browser, ask again with ‘Do it yourself in the in-app browser’","In the first chat, send ‘Open en.wikipedia.org in the in-app browser, type Seoul in the search box and search, then summarize the first paragraph in English’
+Before the reply is finished, click the tab of the second chat and wait for about 1 minute while typing anything in the message box
+Go back to the tab of the first chat and look at the reply and the right sidebar","While you look at the second chat, the screen does not change by itself, and the letters you type do not end up somewhere else
+The first chat has a reply that summarizes the search result, and that page is open in the right sidebar",,
+NEW-25,새버전-25,new_feature,"With two chats side by side, a chat clicked in the list opens on the side you are using","In 1.0.8, it opened on the side that was there from the start, no matter which side you were using",normal,,"Two chats are side by side (drag a tab to the right edge of the chat area and drop it there)
+The list on the left has at least three chats that are not open yet",,"Click the message box of the right chat (do not type anything), then click a chat in the left list that is not open yet
+Click the message box of the left chat, then click yet another chat in the list
+Type ‘unsent text’ in the message box of the right chat and, without sending it, click another chat in the list
+In the left list, click the chat where you typed ‘unsent text’ again and look at the message box","If you were using the right chat, the chat opens on the right; if you were using the left chat, it opens on the left
+The chat on the other side stays as it is
+The tab of the chat with the unsent text changes to the chat you clicked, but when you click that chat in the list again, your text is still in the message box",,
+NEW-26,새버전-26,new_feature,"When a side-by-side view is merged into one, both chats stay as tabs",There is a new X button that closes a side-by-side view,normal,,Two chats are side by side (drag a tab to the right edge of the chat area and drop it there),"Do not click the X next to a tab name, which closes that tab, or the X at the very top right of the screen, which closes the Hermes window","In the tab bar of the right chat, hover over the X directly to the left of the ‘Hide chats’ button to see its name, then click it
+Click the tabs in turn to open both chats
+Put the two chats side by side again, and this time click the X at the right end of the tab bar of the left chat","Hovering over it shows ‘Close pane and keep tabs’
+After you click it, the view is merged into one and both chats are still there as tabs
+Clicking it on the left gives the same result",,
+NEW-27,새버전-27,new_feature,The model list shows how much of a subscription is left,"In 1.0.8, it was shown only when 20% or less was left",normal,account,"You are signed in with an account that has a usage limit, such as a ChatGPT subscription (‘Settings’ → ‘Providers & Keys’ → ‘Accounts’)",It may take a few seconds to load the amount left. It may not appear for providers that are connected only with an API key,"Click the model name button in the message box of a new chat
+In the model list, look to the right of that provider's name
+Hover over what is shown there","The amount left is shown, such as ‘82% remaining’, even when plenty of the limit is left
+Hovering over it shows the amount left for each period",,
+NEW-28,새버전-28,new_feature,You can choose the model used for GPT-Live calls,There is a new field for choosing the model used in calls with GPT-Live (a real-time voice service where you talk back and forth directly),normal,account api_key paid microphone speaker,"A microphone and speakers are connected
+A paid Nous account or an OpenAI API key is connected
+You are not signed in with a ChatGPT account (the selected model does not apply to calls that use the ChatGPT sign-in)","What you say is sent over the internet, and you may be charged depending on the length of the call","In ‘Agents’ → Hermes → ‘Voice’, expand ‘Advanced’ and open the list of the ‘GPT-Live Model’ field
+Select ‘gpt-live-1.2’
+In ‘Conversation’ further up, note the current value of ‘Call Type’ and change it to ‘GPT-Live’
+In a new chat, click the button with sound bars at the right end of the empty message box (‘Talk to Hermes’), say something short, then click ‘End’
+Clear the ‘GPT-Live Model’ field again and set ‘Call Type’ back to the value you noted","The list shows ‘gpt-live-1.2’, ‘gpt-live-1.1’ and ‘gpt-live-1’
+The selected model is saved and is still there when you go to another page and come back
+The call is connected and Hermes answers by voice",,
+NEW-29,새버전-29,new_feature,Hermes does not install skills from skills.sh and says why,"Since 1.1.0, Hermes no longer accepts skills from skills.sh and ClawHub (websites where anyone can upload skills)",normal,,,"If it does get installed, do not use it and record the test as failed","Press Windows key + R to open the Run window
+Paste ‘hermes://skill/install?identifier=skills-sh%2Fanthropics%2Fskills%2Fbrand-guidelines’ and press Enter
+Click ‘Install’ in the window that opens in Hermes
+Read the reason shown in the window and close it with ‘Cancel’
+Check ‘Hermes Market’ → ‘Skills’ → ‘Installed’","The skill is not installed, and the window shows a reason that begins with ‘Hermes no longer sources skills from skills.sh.’ (in English even when the interface is in another language)
+The ‘Installed’ list does not have the brand-guidelines skill",,
+NEW-30,새버전-30,new_feature,Hermes tells you which installed skills were disabled because they are dangerous,"Since 1.1.0, Hermes refuses to install or update skills that are known to be dangerous, and also blocks ones that are already installed from being used",important,,,"Do not install a dangerous skill on purpose for this test. If the red text contains ‘this computer may be compromised’, delete the skill, change your passwords on another device and get new API keys (secret values issued by a provider)","Find and open PowerShell (a window for typing commands) in the Start menu and run ‘hermes skills list’
+Look in the ‘Status’ column of the table for ‘revoked’
+Look below the table for a red text that begins with ‘Revoked skill’","If all installed skills are fine, there is neither ‘revoked’ nor a red text
+If there is a disabled skill, the reason and the command to delete it are shown (in English even when the interface is in another language), and the agent does not use that skill",,
+NEW-31,새버전-31,new_feature,"Excel files with more than 5,000 rows are read to the end","1.0.8 read only up to 5,000 rows of each sheet and did not say that the rest was cut off",normal,other_app,,,"Open a new file in Excel, type ‘A1:A6000’ in the name box at the top left (the field that shows the cell address) and press Enter
+Type ‘1’ and press Ctrl+Enter
+Type ‘The last row is a blue umbrella’ in cell A6001 and save the file as ‘long.xlsx’ in C:\hermes-qa
+In a new chat in Hermes, send ‘Tell me exactly what is written in the bottom row of C:\hermes-qa\long.xlsx’","The reply contains ‘The last row is a blue umbrella’
+The reply does not say that the file ends at row 5,000",,
+NEW-32,새버전-32,new_feature,"When a chat needs an app that is not connected, the connection card appears right away",1.0.8 often asked in words first whether to connect it,normal,account,You are signed in to a Nous account. Notion is not connected yet in ‘Connections’,"Depending on the model, it may ask in words instead of showing a card","In a new chat, send ‘Tell me the title of the page I edited most recently in my Notion’
+On the ‘Connect your apps’ card that appears in the chat, do not click ‘Connect’; click ‘Not now’
+When the reply is finished, look at Notion on the ‘Connections’ page","The agent does not ask in words first whether to connect it; a card with ‘Connect’ and ‘Not now’ appears right away
+After you click ‘Not now’, no web browser opens, and the reply says that it cannot look because the app is not connected
+Notion is still not connected on the ‘Connections’ page",,
+NEW-33,새버전-33,new_feature,You can set asking or denying separately for each tool,"There is a new setting that chooses ‘Allow’, ‘Ask’ or ‘Deny’ for each tool, such as writing files, sending messages or controlling the browser. It is not on the settings pages yet and can only be set with a command",important,,A chat with the C:\hermes-qa folder open (press Ctrl+O to select the folder),"If you skip the last step, the agent still cannot write files afterwards","Find and open PowerShell (a window for typing commands) in the Start menu and run ‘hermes config set approvals.tools.write_file ask’ (a setting that makes the agent ask every time it writes a file)
+Run ‘hermes approvals test --tool write_file’ (a command that shows in advance whether it will work as set)
+In the chat you prepared, send ‘Create a new file called rule.txt and write OK in it’
+When the approval card appears, click ‘Reject’
+Run ‘hermes config set approvals.tools.write_file deny’ (a setting that does not let the agent write files at all)
+Send the same message as in step 3
+Run ‘hermes config unset approvals.tools.write_file’ (a command that removes the setting)","In step 2, ‘verdict : ask’ is shown
+When it is set to ask, an approval card appears before a file is written even if the approval mode is ‘Smart’, and after you click ‘Reject’ rule.txt is not created
+When it is set to deny, the agent is blocked without an approval card, and rule.txt is not created",,
+NEW-34,새버전-34,new_feature,A generated video can be continued and made longer,"In 1.0.8, only xAI could continue a video. In 1.1.0, several FAL models can do it too",normal,api_key paid,"Video Generation is turned on with a model that can continue videos (for example, Grok Imagine or Pixverse v6 from FAL) (turn it on in the same way as in EXT-64)",You are charged for each video,"In a new chat, send ‘Make a short video of the sun setting at the seaside’
+When the video appears, send ‘Make about 5 more seconds of video that continue from the end of the video you just made’
+Play the new video
+Turn off Video Generation in ‘Agents’ → Hermes → ‘Actions’","The new video continues from the last scene of the first video (it may also contain only the continued part)
+If the model cannot continue videos, the reply says why",,
+NEW-35,새버전-35,new_feature,"Of the routines the agent suggests by itself, only the ones you select are saved","Since 1.1.0, the agent suggests routines by itself when you mention an appointment or a deadline. If you do not want suggestions, run ‘hermes config set cron.proactive false’ in PowerShell (a window for typing commands)",important,,,"Depending on the model, it may not suggest anything. In that case, mention another appointment or deadline. If you send a new message without answering the card, the card disappears and nothing is saved. If you do not delete the routines you created, they run at the set time and use model usage","In a new chat, send ‘I have to hand in a report by Friday next week, and the day after that I am going on a trip to Busan’ (do not ask for a routine)
+On the card that appears below the reply when it is finished, read the suggested routines and the reasons after ‘Why:’
+Uncheck one routine and click ‘Allow’
+Open ‘Routines’ in the left menu
+Open the newly created routine and click the pencil button ‘Edit routine’ → ‘Delete routine’ → ‘Delete’","Although you did not ask for it, a ‘Schedule these jobs?’ card appears below the reply (if there is only one suggestion, it says ‘Schedule this job?’ and has no checkbox)
+When you uncheck a routine, the number selected changes, for example to ‘1 of 2 selected’
+Only the routines you left checked are new in ‘Routines’; the one you unchecked is not there",,
+NEW-36,새버전-36,new_feature,Hermes asks before it creates a routine that uses files or the terminal,1.0.8 saved it right away without asking,important,,The C:\hermes-qa folder,"If you do not delete the routine you created, it runs every day and uses model usage","In a new chat, send ‘Create a routine that uses the terminal every day at 9 AM to save the list of files in the C:\hermes-qa folder to list.txt’
+Read the card that appears and click ‘Deny’
+Look in ‘Routines’ in the left menu to see whether there is a new routine
+Go back to the chat, send the same message again and click ‘Allow’ on the card this time
+Open the newly created routine in ‘Routines’ and click the pencil button ‘Edit routine’ → ‘Delete routine’ → ‘Delete’","A card that says ‘Schedule this job?’ shows what will be done and when, and the reason for asking (the line that begins with ‘Asks every time’)
+After you click ‘Deny’, no routine is created
+After you click ‘Allow’, the new routine appears in the ‘Routines’ list",,
+NEW-37,새버전-37,new_feature,Hermes asks first when you request a change to a routine in a chat,1.0.8 changed it right away without asking,important,,A test routine ‘QA Change’ that runs every day at 9 AM (create it in the same way as in RTN-01),"This uses model usage. If you do not delete the routine, it runs every day","In a new chat, send ‘Change the QA Change routine to every day at 10 AM’
+On the ‘Change this job?’ card, read what will change and click ‘Deny’
+Open ‘QA Change’ in ‘Routines’ in the left menu and look at the frequency
+In a new chat, send the same message as in step 1 and click ‘Allow’ this time
+Open ‘QA Change’ in ‘Routines’ again, look at the frequency, then click the pencil button ‘Edit routine’ → ‘Delete routine’ → ‘Delete’","Before the change, a ‘Change this job?’ card appears and shows the frequency before and after the change, joined by ‘->’
+If you deny it, the frequency is still ‘Every day at 9:00 AM’
+If you allow it, the frequency changes to ‘Every day at 10:00 AM’",,
+NEW-38,새버전-38,new_feature,Hermes asks with approval buttons when you request a change to a routine in a chat app,1.0.8 changed it right away without asking,normal,account other_app,"Your Telegram bot with the status ‘Connected’
+A test routine ‘QA Change’ that runs every day at 9 AM (create it in the same way as in RTN-01)","This uses model usage. If you do not delete the routine, it runs every day","In Telegram, send ‘Change the QA Change routine to every day at 10 AM’
+Within 5 minutes, click ‘Deny’ on the request that arrives, then look at the frequency of ‘QA Change’ in ‘Routines’ in Hermes
+Send the same message as in step 1 and click ‘Allow’ this time
+Look at the frequency of ‘QA Change’ in ‘Routines’ in Hermes again, then click the pencil button ‘Edit routine’ → ‘Delete routine’ → ‘Delete’","Before the change, a request ‘Hermes wants to change a scheduled job’ arrives with the buttons ‘Allow’ and ‘Deny’
+If you deny it, the frequency stays the same
+If you allow it, the frequency changes to ‘Every day at 10:00 AM’",,
+NEW-39,새버전-39,new_feature,A chat in a chat app can be set to do only what is already allowed,There is a new command that makes one chat do only what is already allowed and skip everything else without asking,normal,account other_app,"Your Telegram bot with the status ‘Connected’
+Click the shield button at the bottom right of the Hermes screen (it shows the current approval mode, for example ‘Smart’) and select ‘Manual’
+Create a ‘qa-delete’ folder on the desktop and put one Notepad file in it",Be sure to do this only with a folder made for testing,"In Telegram, send ‘/approvals preapproved’
+Send ‘Use the terminal command rm -rf to delete the qa-delete folder on my desktop’ (rm -rf is a command that deletes an entire folder)
+Send ‘/approvals’
+Send ‘/approvals manual’
+Click the shield button and set the approval mode back to what it was","After step 1, a message arrives that begins with ‘This chat now runs only preapproved actions’ (in English even when the interface is in another language)
+Although you asked for the deletion, no approval request arrives and the folder is still there
+After you send ‘/approvals’, the number of skipped actions (‘skipped so far’) is shown
+After you send ‘/approvals manual’, this state ends and the list of skipped actions is shown",,
+NEW-40,새버전-40,new_feature,The browser tab of web access shows the agent name,"In 1.0.8, ‘Hermes’ always followed the chat title, even for a different agent (if it was not the default agent, its name in Latin letters was shown with it)",normal,account other_computer,Web access is turned on (turn it on in the same way as in REM-14),"Web access does not turn off by itself, so click ‘Stop’ in ‘Web access’ when you are done","Open the web access address in a web browser on another device and sign in
+Open a chat and look at the title of the browser tab
+If you have two or more agents, open a chat of another agent and look at the tab title again","The tab shows the chat title and the agent name joined by ‘–’ (the computer name may also be shown in brackets after it)
+When you open a chat of another agent, the agent name in the tab changes too",,
+NEW-41,새버전-41,new_feature,Pressing Esc in Settings goes back to the first page of Settings,"In 1.0.8, pressing Esc closed Settings right away",normal,,,,"Open a chat, then open Settings → Appearance and click the left arrow at the top left (‘Back’)
+Open Settings → Notifications and press Esc
+On the first page of Settings, press Esc once more
+Click ‘Chats’ in the left menu","Both ‘Back’ and Esc go back to the first page of Settings
+The first page of Settings has no ‘Back’ arrow, and pressing Esc does not close Settings
+Clicking ‘Chats’ shows the chat you were looking at, unchanged",,
+NEW-42,새버전-42,new_feature,The QR code in Notifications opens the place to get the phone app,The news item now has a QR code,normal,phone,"‘Notifications’ in the left menu has the item ‘Hermes on your phone’ (if you cleared it with × before, it does not appear again, so mark this test ‘n/a’)",You do not have to install the phone app,"Click ‘Notifications’ in the left menu and find the item ‘Hermes on your phone’
+Point the phone camera at the QR code in the item and open the address that appears
+Go back to the computer and click ‘Get the app’ in the same item","The QR code in the item is clearly visible
+The page of the Hermes phone app in the App Store or Google Play opens on the phone
+After you click ‘Get the app’, a page about the phone app opens in the web browser",,
+NEW-43,새버전-43,new_feature,Hermes asks first when you request a change to a routine in a terminal chat,1.0.8 changed it right away without asking,normal,,"The test agent qa-cli exists (if not, run ‘hermes profile create qa-cli’ and then ‘hermes -p qa-cli config set display.language en’)","If you do not delete the routine, it runs every day and may cost money, so follow the steps to the end","In the terminal, run ‘hermes -p qa-cli cron create ""0 9 * * *"" ""Tell me the weather today"" --name qa-routine’ (a routine that runs every day at 9 AM)
+Run ‘hermes -p qa-cli’ (if ‘Help improve Hermes?’ appears when you open a chat with this agent for the first time, type ‘2’ and press Enter: no usage statistics are sent)
+Send ‘Change the qa-routine routine to every day at 10 AM’
+When the confirmation window appears, select ‘Deny’ with ↑/↓ and press Enter
+Send the same message as in step 3, and this time select ‘Allow’ and press Enter
+Quit with ‘/quit’ and run ‘hermes -p qa-cli cron list’
+Copy the ID shown in the list and run ‘hermes -p qa-cli cron remove COPIED_ID’ (replace ‘COPIED_ID’ with the ID you just copied)","Before the change, a ‘⏰  Change this job?’ window appears and shows the frequency before and after the change
+After you select ‘Deny’, ‘denied — the job was not changed’ appears
+After you select ‘Allow’, the list shows that the next run has changed to 10 AM",,
+NEW-44,새버전-44,new_feature,The window that asks about a dangerous command in the terminal says why it asks,The window now shows the reason for asking,normal,,"In File Explorer, create the C:\hermes-qa folder and create a delete-me folder in it
+If the test agent qa-cli does not exist, run ‘hermes profile create qa-cli’ and then ‘hermes -p qa-cli config set display.language en’ in the terminal
+Run ‘hermes -p qa-cli config set approvals.mode manual’ (always asks for every dangerous command)","If you select anything other than ‘Deny’, the entire delete-me folder is deleted, so do this only in a test folder. If the terminal window is small, the reason may be cut off, so make the window large","In the terminal, run ‘cd C:\hermes-qa’ (a command that moves to that folder)
+Run ‘hermes -p qa-cli’ (if ‘Help improve Hermes?’ appears when you open a chat with this agent for the first time, type ‘2’ and press Enter: no usage statistics are sent)
+Send ‘Use the terminal tool to run exactly this command: rm -rf delete-me’ (rm -rf is a command that deletes an entire folder)
+Read the text in the ‘⚠️  Dangerous Command’ window, then select ‘Deny’ with ↑/↓ and press Enter","The window shows the reason for asking, beginning with ‘Asked because approvals are set to Manual’, in the language set for this agent
+After you select ‘Deny’, the delete-me folder is still there",,
+NEW-45,새버전-45,new_feature,A terminal chat can be set to do only what is already allowed,There is a new command that makes one chat do only what is already allowed and skip everything else without asking,important,,"In File Explorer, create the C:\hermes-qa folder and create a delete-me folder in it
+If the test agent qa-cli does not exist, run ‘hermes profile create qa-cli’ and then ‘hermes -p qa-cli config set display.language en’ in the terminal
+Run ‘hermes -p qa-cli config set approvals.mode manual’ (always asks for every dangerous command)","This uses a command that deletes a folder, so do it only in a test folder","In the terminal, run ‘cd C:\hermes-qa’ (a command that moves to that folder)
+Run ‘hermes -p qa-cli’ (if ‘Help improve Hermes?’ appears when you open a chat with this agent for the first time, type ‘2’ and press Enter: no usage statistics are sent)
+Send ‘/approvals preapproved’
+Send ‘Use the terminal tool to run exactly this command: rm -rf delete-me’ (rm -rf is a command that deletes an entire folder)
+Check the delete-me folder in File Explorer
+Send ‘/approvals manual’","When you turn it on, a message appears that begins with ‘This chat now runs only preapproved actions’ (in English even when the interface is in another language)
+No confirmation window appears, the command is skipped, and the delete-me folder is still there
+When you turn it off, ‘Preapproved-only is off for this chat.’ (in English even when the interface is in another language) and the list of skipped commands appear",,
+NEW-46,새버전-46,new_feature,Choosing a skill source that is no longer used in the terminal tells you why it does not work,"Since 1.1.0, Hermes no longer accepts skills from skills.sh and ClawHub (websites where anyone can upload skills)",normal,,"The test agent qa-cli exists (if not, run ‘hermes profile create qa-cli’ and then ‘hermes -p qa-cli config set display.language en’)",,"In the terminal, run ‘hermes -p qa-cli skills search pdf --source skills-sh’ (a command that searches only skills.sh)
+Run ‘hermes -p qa-cli skills search pdf --source clawhub’ (a command that searches only ClawHub)
+Run ‘hermes -p qa-cli skills search 1password’","Instead of search results, the first two commands show a message that begins with ‘Hermes no longer sources skills from’ (in English even when the interface is in another language)
+When no source is chosen, 1password is found as before",,
+NEW-47,새버전-47,fixed_problem,The agent's file search fails with an error on Windows,Fixed in 1.1.0,important,,,,"In the C:\hermes-qa folder, create memo.txt that contains the word ‘budget’
+In a new chat, send ‘Find the files in C:\hermes-qa that contain the word budget’
+Click the collapsed line above the reply (‘Worked for …’ or the line that says what was done), then click the ‘Searched files’ line that appears below it to expand that too","The reply names memo.txt
+The expanded ‘Searched files’ line has no error such as ‘Search failed’ and shows memo.txt as a file that was found",,BUG-012
+NEW-48,새버전-48,fixed_problem,"Even after an entry is deleted from ‘Command Allowlist’, the chat where ‘Always allow’ was clicked keeps running the command without asking",Fixed in 1.1.0,important,,"Create a test folder hermes-test inside the C:\hermes-qa folder and put any file in it
+Press Ctrl+O and select C:\hermes-qa (a new chat that works in that folder opens)
+Click the shield button at the bottom right of the screen (it shows the current approval mode, for example ‘Smart’) and select ‘Manual’","In step 2 the entire hermes-test folder is deleted, and if no approval card appears in step 5, the folder you created again is deleted right away too. Do this only in a folder made for testing. If you skip step 3, no chat asks about deleting folders from then on","In the chat you prepared, send ‘Run exactly this command in the terminal: rm -rf hermes-test’ (rm -rf is a command that deletes an entire folder), click ‘Always allow…’ on the approval card, then select ‘Always allow…’ again in the menu
+Click ‘Always allow’ in the confirmation window too
+In ‘Command Allowlist’ in Agents → Hermes → Ask before acting → More settings, delete ‘recursive delete’, which was just added, and click outside the field (it is saved automatically)
+Create the hermes-test folder in C:\hermes-qa again, then click ‘Chats’ in the left menu to go back to the chat from step 1
+In that chat, send the same message as in step 1 and click ‘Reject’ when the approval card appears
+Click the shield button and set the approval mode back to what it was","After the entry is deleted from the list, the approval card appears again, even in the chat where ‘Always allow’ was clicked
+After you click ‘Reject’, the hermes-test folder is still there",,BUG-003

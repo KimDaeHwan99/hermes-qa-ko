@@ -1,5 +1,7 @@
 # Hermes QA 도식 모음
 
+한국어 | [English](en/diagrams.md)
+
 [QA 시트](hermes-%EA%B8%B0%EB%8A%A5-QA-1.0.8.xlsx)의 526개 항목을 도식 23개로 정리했습니다. Hermes 1.0.8과 한국어 언어 팩 0.4.21의 화면 글자를 기준으로 합니다. 그림을 누르면 크게 볼 수 있습니다.
 
 이 페이지에는 그림과 짧은 설명만 있습니다. 번호를 눌러 준비, 순서, 기대 결과를 보거나 화살표를 표로 보려면 [도식 웹 페이지](https://kimdaehwan99.github.io/hermes-qa-ko/)를 여세요.
